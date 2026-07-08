@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FronEnd Store</title>
+    <link rel="stylesheet" href="css/normalize.css"> <!--para que se vea igual en todos los diferentes navegadores -->
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet"> <!--tipo de letra -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+            <!--CABECERA-->
+    <header class="header" >     <!--BEM Creamos el bloque con class-->
+        <a href="index.html"> <!-- para que el logo te mande a la pagina principal--> 
+                                <!--cargamos la imagen del logo. , lo segundo es un texto alternativo asi sabemos de quee trata esa imagen-->
+             <img class="header__logo" src="img/logo.png" alt="Logotipo">    <!--BEM creamos el elemento del bloque con "header__logo" -->
+        </a>  
+
+    </header>
+            <!-- BARRA DE NAVEGACION -->
+    <nav class="navegacion">
+        <a class="navegacion__enlace navegacion__enlace--activo" href="index.html">Tienda</a>    <!--BEM "navegacion__enlace--activo" es un modificador -->
+        <a class="navegacion__enlace" href="nosotros.html">Nosotros</a>
+    </nav>
+    <main class="contenedor">
+        <h1>React JS</h1>
+
+        <div class="camisa">
+            <img class="camisa__imagen" src="img/3.jpg" alt="Imagen del Producto">
+
+            <div class="camisa__contenido">
+                <p>Vestibulum ante orci, volutpat eu tristique a, tempor at sem.</p>
+
+                <form class="formulario">
+                    <select class="formulario__campo">
+                        <option disabled selected>--Seleccionar Talla--</option>
+                        <option>Pequeña</option>
+                        <option>Mediana</option>
+                        <option>Grande</option>
+                    </select>
+                    <input class="formulario__campo" type="number" placeholder="Cantidad" min="0">
+                    <input class="formulario__submit" type="submit" value="Agregar al Carrito">
+                </form>
+            </div> <!--fin camisa__contenido-->
+        </div> <!--fin camisa-->
+
+    </main>
+
+    <footer class="footer">
+        <p class="footer__texto" >FrontEnd Store - Todos los derechos reservados 2026.</p>
+    </footer>
+</body>
+</html>

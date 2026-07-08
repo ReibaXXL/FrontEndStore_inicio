@@ -1,0 +1,267 @@
+:root {
+    --primario: #9c27b0;
+    --primarioOscuro: #89119d;
+    --secundario: #FFCE00;
+    --secundarioOscuro: rgb(212, 169, 13);
+    --blanco: #fff;
+    --negro: #000;
+
+    --fuentePrincipal: 'Staatliches', cursive;
+}
+html {
+  box-sizing: border-box;    /*. HACK DEBERIA IR EN TODOS LOS PROYECTOS https://www.paulirish.com/2012/box-sizing-border-box-ftw/. */
+  font-size: 62.5%;          /* para escalar los pixeles con los rem */
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+/*  GLOBALES */
+/* Body */
+body {
+    background-color: var(--primario);   /*color de fondo */
+    font-size: 1.6rem ;                  /*tamaño de fuente */
+    line-height: 1.5;                   /* altura de línea o interlineado */
+
+}
+/*Parrafos*/
+p {
+    font-size: 1.8rem;                  /*tamaño de fuente */
+    font-family: Arial, Helvetica, sans-serif;        /* tipo de fuente */
+    color: var(--blanco);                /* color del texto */  
+}
+/* Enlaces */
+a {
+    text-decoration: none;              /* quitar subrayado */
+}
+/* Imagenes */
+img {
+    /* max-width: 100%;            ancho de la imagen , mas completo width: 100% ;para que afecte a todas las imagenes*/
+    width: 100%;                            /*la imagen toma todo el espacio disponible  */
+}
+.contenedor {
+    max-width: 1200px;                  /* ancho máximo del contenedor */
+    margin: 0 auto;                     /* centrado del contenedor */   
+}
+/*Headings*/
+h1, h2, h3  {
+    text-align: center;                  /* centrado del texto */
+    color: var(--secundario);                /* color del texto */
+    font-family: var(--fuentePrincipal); /* tipo de fuente */
+}
+h1 {
+    font-size: 4rem;                     /* tamaño de fuente */
+}
+h2 {
+    font-size: 3.2rem;                   /* tamaño de fuente */
+}
+h3 {
+    font-size: 2.4rem;                   /* tamaño de fuente */
+}
+   /* HEADER CON BEM */
+.header{                                /* BEM BLOQUE */
+    display: flex;                      /* determina el tipo de caja/s que se generan para un elemento , podria ser con grid tambien*/
+    justify-content: center;            /*centrar el contenido */          
+}
+.header__logo {                         /* BEM ELEMENTO */
+    margin: 3rem 0;                     /*para darle separacion arriba abajo derech izqu al logo */
+}
+    /* FOOTER */
+.footer {                                       /* BEM BLOQUE */
+    background-color: var(--primarioOscuro);    /* color barra */
+    padding: 1rem 0;                            /*ancho de barra */
+    margin-top: 2rem;                           /* separacion arriba */
+
+}
+.footer__texto {                                /* BEM ELEMENTO */
+    font-family: var(--fuentePrincipal);        /* tipo de fuente */
+    text-align: center;                         /* texto centrado */
+    font-size: 2.2rem;                          /* tamaño fuente */
+
+}
+    /* NAVEGACION CON BEM  */
+.navegacion {                                    /* BEM BLOQUE */
+    background-color: var(--primarioOscuro);     /* color fondo de la barra de navegacion */
+    padding: 1rem 0;                             /* Ancho Barra */
+    display: flex;                               /* determina el tipo de caja o cajas que se generan para un elemento */
+    justify-content:center;                      /*Centrar el contenido*/
+    gap: 3rem;                                   /* FLEX=Separacion de los contenidos FORMA NUEVA*/ 
+} 
+.navegacion__enlace {                           /* BEM ELEMENTO */
+    font-family: var(--fuentePrincipal);        /*tipo de fuente */
+    color: var(--blanco);                       /*color  fuente */
+    font-size: 3rem;                            /*tamaño fuente */ 
+    margin-right: 3rem;                         /*separacion de los contenidos FORMA VIEJA pero funciona en todos los navegadores*/   
+
+}
+.navegacion__enlace:last-of-type {              /*last-of-type selecciona el que esta el ultimo contenido es SEUDOSELECTOR*/ 
+    margin-right: 0;                            /*elemina el margen derecho*/
+} 
+.navegacion__enlace--activo,                    /* BEM MODIFICADOR */
+.navegacion__enlace:hover {                     /* BEM ELEMENTO */
+                     
+    color: var(--secundario);                   /*cambia el color y sale la mano cuando pasas con el puntero*/
+}
+
+    /* GRID */
+    /* UTILIZA "FLEX" SI VAS A CENTRAR CONTENIDO , "GRID" PARA POSICIONAR ELEMENTOS  */
+.grid {
+    display:grid;                               /* otro tipo de determinar el tipo de caja/s que se generan para un elemento */
+    grid-template-columns: repeat(2, 1fr);      /* dividimos los productos en 2 columnas */
+    gap: 2rem;                                  /* la separacion entre elementos , incluiria el row-gap y el column-gap */
+}
+
+@media (min-width: 768px) {                     /* tamaño de tablet */
+    .grid {
+        grid-template-columns: repeat(3, 1fr);  /* hasta que no este por debajo de esa pantalla se veran las 3 columnas */ 
+    }
+}
+
+   /* PRODUCTOS */
+   
+.producto {                                     /* BEM BLOQUE */
+    background-color: var(--primarioOscuro);    /* color de fondo */
+    padding: 1rem;                              /* Propiedad abreviada para establecer valores para el grosor del área de relleno */
+}   
+/* .producto__imagen {                             /* BEM ELEMENTO */
+    /* width: 100%;                                la imagen toma todo el espacio disponible  */
+/* }                     lo eliminamos pq lo cambiamos mas arriba en "img" y afecta a todas las imagenes */ 
+
+.producto__informacion {                        /* BEM ELEMENTO */
+
+}
+.producto__nombre {                             /* BEM ELEMENTO */
+    font-size: 4rem;                            /* tamaño fuente */
+}
+.producto__precio {                             /* BEM ELEMENTO */
+    font-size: 2.8rem;                          /* tamaño fuente */
+    color: var(--secundario);                   /* color fuente */
+}
+
+.producto__nombre,                              /* BEM ELEMENTO */
+.producto__precio {                             /* BEM ELEMENTO */
+    font-family: var(--fuentePrincipal);        /* tipo de fuente */
+    margin: 1rem 0;                             /* margenes entre productos */
+    text-align: center;                         /* centrar el texto */
+    line-height: 1.2;                           /* interlineado */
+}
+/* GRAFICOS */
+  
+.grafico {                                    /* BEM BLOQUE */ 
+    min-height: 30rem;                          /* altura minima */
+    background-repeat: no-repeat;               /* por defecto repite .jpg y con esto NO */
+    background-size: cover;                     /*para que .jpg cubra todo el hueco */
+    grid-column: 1 / 3;                         /*es comun para los 2 ELEMENTOS */
+    
+  }
+  .grafico--camisas {                           /* BEM ELEMENTO */
+    grid-row: 2 / 3;                            /* definimos que lineas dentro del GRID ocupar */
+    /* grid-column: 1 / 3;                         definimos que columnas dentro del GRID ocupar */
+    background-image: url(../img/grafico1.jpg); /* cargamos la imagen de otra carpeta */
+  }
+.grafico--node {
+    background-image: url(../img/grafico2.jpg); /* cargamos la imagen de otra carpeta */
+    /* grid-column: 1 / 3; */                   /* definimos que columnas dentro del GRID ocupar */
+    grid-row: 8 / 9;                            /* definimos que lineas dentro del GRID ocupar */
+}
+
+  @media (min-width: 768px) {               /*se utiliza el mq porque arriba le definimos 3 columnas y con grafico node llegamos hasta 4 */
+      .grafico--node {                          /* BEM ELEMENTO */
+    grid-row: 5 / 6;                            /* definimos que lineas dentro del GRID ocupar */
+    grid-column: 2 / 4;                         /* definimos que columnas dentro del GRID ocupar */
+  }
+  }
+
+ /* NOSOTROS */
+
+ .nosotros {                                    /* BEM BLOQUE */
+    display: grid;                              /*asi podemos posicionar los elementos a nuestro gusto  */  /*necesario para dividir y organizar la pagina */
+    grid-template-rows:repeat(2, auto);          /*Especifica, como una lista de pistas separadas por espacios, los nombres de las líneas y las funciones de ajuste de tamaño de las pistas de la cuadrícula.*/
+ }
+@media (min-width: 768px) {                     /*para que se ajuste a las pantallas mas pequeñas a 768px (tablets)*/
+    .nosotros {                                  /* BEM BLOQUE */
+    grid-template-columns: repeat(2 ,1fr);       /* dividimos los productos en 2 columnas */
+    column-gap: 2rem;                           /* la separacion entre elementos , en este caso columnas */
+    }
+}
+ /* .nosotros__contenido {           no es necesario pq todo lo hemos creado con .nosotros__imagen              
+                                               
+ } */
+
+            /* con esta jugada hacemos que la imagen pase de derecha a posicionarse arriba cuando se reduzca la pantalla  */
+ .nosotros__imagen {
+    grid-row: 1 / 2;                            /*nos apoyamos con esto para posicionar el elemento donde queramos */
+    /* width: 100%;                 lo eliminamos pq lo cambiamos mas arriba en "img" y afecta a todas las imagenes */
+ }
+ @media (min-width: 768px) {                    /*para posicionar el elemento en la columna que queramos cuando se reduzca la pantalla*/       
+     .nosotros__imagen {                            /* BEM ELEMENTO */
+    grid-column: 2 / 3;                         /* definimos que columnas dentro del GRID ocupar */
+    }
+ }
+ 
+  /* BLOQUES */
+
+.bloques {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);   /*se ven 2 columnas con pantalla pequeña */
+    gap: 2rem;                               /* separacion */
+}
+@media (min-width: 768px) {
+    .bloques {
+     grid-template-columns: repeat(4, 1fr);   /*por encima de ese tamaño de pantalla se ve 4 columnas */
+    }
+    
+}
+.bloque {
+    text-align: center;                     /*centra los iconos y el texto */
+}
+/* .bloque__imagen {
+    width: 100%;                  lo eliminamos pq lo cambiamos mas arriba en "img" y afecta a todas las imagenes
+} */
+.bloque__titulo {
+    margin: 0;                              /*quita el margen */
+}
+
+  /* PAGINA DEL PRODUCTO */
+ 
+@media (min-width: 768px) {
+    .camisa {
+    display:grid;
+    grid-template-columns:repeat(2 ,1fr);
+    column-gap: 2rem;
+    }        
+} 
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);      /*creamos 2 columnas */
+    gap: 2rem;                                  /*separacion alrededor */
+
+}
+.formulario__campo {
+    /* border-color: var(--primarioOscuro);        /*borde oscuro*/
+    /* border-width: 1rem;                         grosor del borde */
+    /* border-style: solid;                        crea un borde solido */ 
+
+    border: 1rem solid var(--primarioOscuro);   /*es lo mismo de arriba pero con menos codigo , 1-grosor 2-tipo de borde 3-color */
+    background-color: transparent;               /*toma el color de fondo */
+    color: var(--blanco);
+    font-size: 2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 1rem;
+    appearance: none;                           /*para quitar la flecha del desplegable*/
+}
+.formulario__submit {           /*boton */
+    background-color: var(--secundario);        /*cambiamos el color de fondo */
+    border: none;                               /*todos los inputs tienen un borde , se lo quitamos con esto */
+    font-size: 2rem;                            /*tamaño texto */
+    font-family: var(--fuentePrincipal);      /*elegimos la fuente */
+    padding: 2rem;                              /* Propiedad abreviada para establecer valores para el grosor del área de relleno */
+    transition: background-color 0.3s ease;     /*esto lo hacemos para que cuando este el cursor combie de color por el de secundarioOscuro */
+                                                /*la transition funciona : 1-propiedad a revisar 2-tiempo antes de actuar 3- animacion (ease)*/
+    grid-column: 1/ 3;
+}
+.formulario__submit:hover {                     /*para que aparezca la manita cuando el cursor este encima */
+    cursor: pointer;
+    background-color: var(--secundarioOscuro);
+}
